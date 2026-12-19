@@ -11,3 +11,4 @@ data/
 
 # Generated per-subject caches (CSV / stats / figures are committed)
 results/per_subject/
+results/per_subject_alt/

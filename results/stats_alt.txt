@@ -1,0 +1,8 @@
+Paired analysis: eyes-closed (EC) vs eyes-open (EO), relative alpha power (8-13 Hz / 1-40 Hz)
+N subjects: 30
+EO: mean = 0.1313, SD = 0.1055
+EC: mean = 0.5230, SD = 0.2240
+Mean difference (EC - EO): 0.3916, 95% CI [0.3179, 0.4654]
+Paired t = 10.856, p = 9.919e-12, Cohen's dz = 1.982
+Wilcoxon W = 0.0, p = 1.863e-09
+Median ratio EC/EO = 4.751; 30/30 subjects show EC > EO

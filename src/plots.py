@@ -76,32 +76,31 @@ def plot_paired(merged: pd.DataFrame, report: dict, out_path: Path) -> None:
     plt.close(fig)
 
 
-def plot_log_ratio_topomap(ch_names: list[str], log2_ratio: np.ndarray, out_path: Path) -> None:
-    """Topographic map of subject-averaged log2(EC / EO) relative alpha power."""
+def plot_diff_topomap(ch_names: list[str], diff_alpha: np.ndarray, out_path: Path) -> None:
+    """Topographic map of subject-averaged (EC - EO) relative alpha power."""
     montage = make_standard_montage("colin27_1005")
     ch_pos = montage.get_positions()["ch_pos"]
 
     keep = [i for i, ch in enumerate(ch_names) if ch in ch_pos]
     xy = np.array([[ch_pos[ch_names[i]][0], ch_pos[ch_names[i]][1]] for i in keep])
-    vals = log2_ratio[keep]
+    vals = diff_alpha[keep]
 
-    vlim = float(np.nanpercentile(np.abs(vals), 98))
-    vlim = vlim if vlim > 0 else 1.0
+    vmax = float(np.nanmax(vals))
     fig, ax = plt.subplots(figsize=(6.2, 5.2))
     im, _ = plot_topomap(
         vals,
         xy,
         axes=ax,
-        cmap="RdBu_r",
-        vlim=(-vlim, vlim),
+        cmap="Reds",
+        vlim=(0.0, vmax),
         contours=6,
         sensors=True,
         show=False,
     )
     cbar = fig.colorbar(im, ax=ax, shrink=0.8)
-    cbar.set_label("log2(EC / EO) relative alpha power")
-    ax.set_title("Eyes-closed minus eyes-open alpha power (group mean)")
+    cbar.set_label("EC - EO relative alpha power")
+    ax.set_title("Eyes-closed minus eyes-open alpha power (group mean)", fontsize=10)
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, dpi=160)
+    fig.savefig(out_path, dpi=160, bbox_inches="tight")
     plt.close(fig)

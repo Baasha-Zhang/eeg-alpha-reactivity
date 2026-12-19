@@ -6,7 +6,7 @@
 
 ## 一句话结果
 
-（N=30 正式结果待运行后填入；冒烟测试 N=2 已跑通，见「结果」）
+**30 名受试者中 30/30 在闭眼时的枕区相对 alpha 功率高于睁眼**：相对 alpha 从 0.122（SD 0.093）升至 0.537（SD 0.216），均值差 0.415（95% CI 0.340–0.490）；配对 t(29) = 11.35，p = 3.4×10⁻¹²，Cohen's dz = 2.07；Wilcoxon p = 1.9×10⁻⁹。这是经典的 alpha 阻断/同步现象——本项目的价值在可复现流程，不在结果新颖。
 
 ## 研究问题
 
@@ -28,9 +28,11 @@
 :: Day 1 冒烟测试（读 1 个被试、算相对 alpha、出一张 PSD 图）
 run_day1.bat
 
-:: 完整流程（下载 → 预处理 → 特征 → 统计 → 三张图）
+:: 完整流程（预处理 → 特征 → 统计 → 三张图）
 run_all.bat
 ```
+
+> 本机已缓存 subject 1–30 的 60 个 EDF（`data/edf/`，约 76 MB），直接跑 `run_all.bat` 约 4 秒完成。换机器时首次运行会自动并行下载（8 并发约 18–20 分钟）。
 
 等价的命令行写法：
 
@@ -45,7 +47,7 @@ run_all.bat
 - `results/stats.txt` / `stats.json`：配对统计结果
 - `results/figures/01_psd_eo_vs_ec.png`：平均 PSD（±SEM）
 - `results/figures/02_paired_rel_alpha.png`：个体配对图
-- `results/figures/03_topomap_log2_ratio.png`：log2(EC/EO) 相对 alpha 地形图
+- `results/figures/03_topomap_ec_minus_eo.png`：组均 EC−EO 相对 alpha 地形图
 
 ## 仓库结构
 
@@ -77,28 +79,27 @@ eeg-alpha-reactivity/
    - 总功率 = 1–40 Hz 内 PSD 求和
    - 相对 alpha = alpha / total（在 **O1、Oz、O2** 三个先验枕区导联取均值，降低个体电阻/幅度差异）
 5. 统计：被试内配对 t 检验（EC vs EO），Wilcoxon 符号秩作稳健性对照，报告 Cohen's dz 与均值差 95% CI
-6. 图：平均 PSD ± SEM、个体配对图、组均 log2(EC/EO) 地形图（standard 1005 电极坐标）
+6. 图：平均 PSD ± SEM、个体配对图、组均 EC−EO 相对 alpha 地形图（colin27_1005 电极坐标）
 
-## 结果
+## 结果（N=30，subject 1–30）
 
-**冒烟测试（N=2，S001/S002，仅验证代码，不作结论）**
+| 指标 | 值 |
+|---|---|
+| EO 相对 alpha（mean ± SD） | 0.122 ± 0.093 |
+| EC 相对 alpha（mean ± SD） | 0.537 ± 0.216 |
+| 均值差（EC − EO），95% CI | 0.415 [0.340, 0.490] |
+| 配对 t 检验 | t(29) = 11.35，p = 3.45×10⁻¹² |
+| 效应量 | Cohen's dz = 2.07 |
+| Wilcoxon 符号秩 | W = 0.0，p = 1.86×10⁻⁹ |
+| 个体一致性 | 30/30 名被试 EC > EO；比值中位数 EC/EO = 5.26 |
 
-- 相对 alpha：EO = 0.173 ± 0.048，EC = 0.739 ± 0.030
-- 2/2 被试 EC > EO；配对 t = 46.53，p = 0.014（N=2 时的 p 值无意义）
-- 图见 `results/figures/` 下三张 PNG
+结论：闭眼时枕区相对 alpha 功率显著、稳定地高于睁眼，效应量大且方向在 30/30 名个体上一致。完整数字见 `results/stats.txt` 与 `results/stats.json`。
 
-**正式结果（N=30）**：运行 `run_all.bat` 后，把 `results/stats.txt` 中的数字与下面这段替换：
-
-- EO: mean = __，SD = __
-- EC: mean = __，SD = __
-- 均值差（EC−EO）= __，95% CI [__, __]
-- 配对 t = __，p = __，Cohen's dz = __
-- Wilcoxon p = __；EC > EO 的被试数 = __ / 30
-- 结论一句话：写在这里
+**敏感性分析（换导联集合 PO3/POz/PO4，同一批 30 人）**：EO = 0.131 ± 0.106，EC = 0.523 ± 0.224，差 0.392，t(29) = 10.86，p = 9.9×10⁻¹²，dz = 1.98，30/30 EC > EO——结论不依赖枕区导联的选择。输出见 `results/alpha_by_subject_alt.csv`、`results/stats_alt.txt` 与 `results/figures/alt_*.png`。
 
 ![PSD](results/figures/01_psd_eo_vs_ec.png)
 ![paired](results/figures/02_paired_rel_alpha.png)
-![topomap](results/figures/03_topomap_log2_ratio.png)
+![topomap](results/figures/03_topomap_ec_minus_eo.png)
 
 ## 我的选择与局限
 
@@ -147,4 +148,5 @@ eeg-alpha-reactivity/
 
 ## 日志
 
-- 2026-12-19：创建仓库、虚拟环境与依赖；S001/S002 冒烟测试通过；写好完整 pipeline 骨架（`src/`）与文档。
+- 2026-12-19（D1，环境搭建）：创建仓库、`.venv` 与依赖（MNE 1.13.2 等）；冒烟测试通过；完整 pipeline 写好并跑通 N=30（subject 1–30，60 个 EDF 已缓存）；产出 `results/` 下 CSV、统计结果与三张图，README 已填入正式数字；首个 commit 完成。
+- 下一棒（D2–D14）：按上面清单，自己重跑、改一版、补敏感性分析与口述稿，然后公开到 GitHub（记得把 `LICENSE` 里的 `Your Name` 和 `git config user.name/user.email` 换成自己）。
