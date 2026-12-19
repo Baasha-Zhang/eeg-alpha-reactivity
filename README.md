@@ -22,24 +22,26 @@
 
 ## 快速开始（Windows）
 
-虚拟环境与依赖已安装好（`.venv/`，MNE-Python 1.13.2）。在仓库根目录：
+虚拟环境与依赖已安装好（`.venv/`，MNE-Python 1.13.2）。在仓库根目录双击即可运行：
 
-```bat
-:: Day 1 冒烟测试（读 1 个被试、算相对 alpha、出一张 PSD 图）
-run_day1.bat
+| 文件 | 作用 | 本机耗时 |
+|---|---|---|
+| `run_day1.bat` | Day 1 冒烟测试：读 1 个被试、算相对 alpha、出一张 PSD 图 | 几秒 |
+| `run_all.bat` | 主流程：预处理 → 特征 → 统计 → 三张图（**每次全量重算**） | 约 6 秒 |
+| `run_sensitivity.bat` | 敏感性分析：换 PO3/POz/PO4 导联，输出 `*_alt.*` | 约 6 秒 |
 
-:: 完整流程（预处理 → 特征 → 统计 → 三张图）
-run_all.bat
-```
+> 本机已缓存 subject 1–30 的 60 个 EDF（`data/edf/`，约 76 MB），直接跑 `run_all.bat` 约 6 秒完成。换机器时首次运行会自动并行下载（8 并发约 18–20 分钟），之后走缓存。
+> **改过 `src/config.py` 的参数（如频带）后，直接重跑 `run_all.bat` 即可生效**——批处理不加 `--skip-existing`，每次都从 EDF 重算。
 
-> 本机已缓存 subject 1–30 的 60 个 EDF（`data/edf/`，约 76 MB），直接跑 `run_all.bat` 约 4 秒完成。换机器时首次运行会自动并行下载（8 并发约 18–20 分钟）。
-
-等价的命令行写法：
+等价的命令行写法（在仓库根目录）：
 
 ```bat
 .venv\Scripts\python.exe scripts\day1_smoke_test.py
-.venv\Scripts\python.exe -m src.run_all --subjects 1-30 --workers 8 --skip-existing
+.venv\Scripts\python.exe -m src.run_all --subjects 1-30 --workers 8
+.venv\Scripts\python.exe -m src.run_all --subjects 1-30 --workers 8 --channels alt
 ```
+
+（`--skip-existing` 可跳过已有 `results/per_subject/*.npz` 的被试，只重算统计与图；扩到 109 人时有用。）
 
 输出位置：
 
@@ -107,7 +109,7 @@ eeg-alpha-reactivity/
 
 1. **被试内自身对照**：同一受试者 EO vs EC，消除个体间差异
 2. **相对功率而非绝对功率**：避免个体阻抗/整体幅度差异被读成 alpha 效应
-3. **敏感性分析（D9）**：换 PO 导联（`--channels alt`）、换绝对功率、剔除极端被试，确认结论不依赖单点选择
+3. **敏感性分析（D9）**：换一组后部导联 PO3/POz/PO4（`--channels alt` / `run_sensitivity.bat`）重跑同一批 30 人，确认结论不依赖枕区导联的选择（换绝对功率、剔除极端被试两项留作后续）
 
 **局限（写进 README，也是面试加分点）**
 
@@ -116,25 +118,24 @@ eeg-alpha-reactivity/
 3. 每人只有 60 s，测量信度有限
 4. 仅 30 人、且非随机抽样（前 30 名）
 5. 结论仅限「健康人静息态 alpha 反应」的方法学演示
+6. 地形图用平均参考电位插值，边缘电极处存在插值伪影，只作定性展示，不做源定位推断
 
-## 14 天计划（D1 已完成）
+## 当前状态与学习清单
 
-- [x] D1 环境 + 仓库 + 读入第 1 个 EDF（已搭好并跑通 `day1_smoke_test.py`）
-- [ ] D2 读同一被试 run1/run2；滤波、平均参考；画 PSD
-- [ ] D3 批量读 5 个被试；检查通道名与异常导联，写 QC 表
-- [ ] D4 跑 30 个被试，生成 `alpha_by_subject.csv`
-- [ ] D5 两张主图（PSD、配对图）
-- [ ] D6 配对 t、Wilcoxon、dz，填进「结果」
-- [ ] D7 缓冲/复盘；写 README 提纲
-- [ ] D8 地形图
-- [ ] D9 敏感性分析（导联集合 / 绝对 vs 相对 / 剔极端被试）
-- [ ] D10 拆代码与一键复现（已提供骨架，自己重跑一遍）
-- [ ] D11 可选：alpha 特征 + 逻辑回归区分睁闭眼，留一被试交叉验证
-- [ ] D12 写完整 README
-- [ ] D13 3 分钟口述稿 + 录音；准备 5 个答辩问题
-- [ ] D14 公开 GitHub、加 LICENSE、写进简历与冷邮件
+代码、数据、结果已全部就位（`results/` 下 CSV、统计、三张主图与敏感性分析结果）。下面这份清单的用途已从「待办」转为**学习路径**：每条都对应仓库里已有的产物，亲手跑通、能脱稿讲清每一步的取舍、能改一版并解释结果变化，才算真正属于你。
 
-> 说明：代码骨架已写好，D2–D14 的价值在于你亲手跑一遍、能脱稿讲清楚每一步的取舍。
+- [x] D1 环境 + 仓库 + 读入第 1 个 EDF（`scripts/day1_smoke_test.py`）
+- [x] D4 30 个被试 → `results/alpha_by_subject.csv`
+- [x] D5 两张主图（`01_psd_eo_vs_ec.png`、`02_paired_rel_alpha.png`）
+- [x] D6 配对 t、Wilcoxon、dz（`results/stats.txt`、`stats.json`）
+- [x] D8 地形图（`03_topomap_ec_minus_eo.png`）
+- [x] D9 敏感性分析（`run_sensitivity.bat` → `*_alt.*`）
+- [x] D10 拆代码与一键复现（`src/` 分模块 + `run_all.bat`）
+- [x] D12 README 完整版
+- [ ] 学习 ①：不看代码，能讲清「滤波 → 平均参考 → Welch PSD → 相对 alpha → 配对检验」每一步为什么这么做
+- [ ] 学习 ②：把 `src/config.py` 的 `ALPHA_BAND` 从 8–13 改成 7–14 重跑，观察统计量怎么变，并能解释
+- [ ] 学习 ③（可选，加分）：D11 用 alpha 特征训练逻辑回归区分睁/闭眼，留一被试交叉验证
+- [ ] 待办：D13 3 分钟口述稿 + 录音；D14 公开 GitHub、替换 `LICENSE` 姓名与提交身份
 
 ## 面试 3 句话模板
 
@@ -149,4 +150,5 @@ eeg-alpha-reactivity/
 ## 日志
 
 - 2026-12-19（D1，环境搭建）：创建仓库、`.venv` 与依赖（MNE 1.13.2 等）；冒烟测试通过；完整 pipeline 写好并跑通 N=30（subject 1–30，60 个 EDF 已缓存）；产出 `results/` 下 CSV、统计结果与三张图，README 已填入正式数字；首个 commit 完成。
-- 下一棒（D2–D14）：按上面清单，自己重跑、改一版、补敏感性分析与口述稿，然后公开到 GitHub（记得把 `LICENSE` 里的 `Your Name` 和 `git config user.name/user.email` 换成自己）。
+- 2026-12-19（当日补齐）：`run_all.bat` 去掉 `--skip-existing`（改 `config.py` 参数后直接重跑即生效），新增 `run_sensitivity.bat`；README 状态与「选择/局限」与代码对齐。
+- 下一棒：按「当前状态与学习清单」自己跑通、改一版、写口述稿，然后公开到 GitHub（记得把 `LICENSE` 里的 `Your Name` 和 `git config user.name/user.email` 换成自己）。
