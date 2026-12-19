@@ -1,0 +1,17 @@
+{
+  "n_subjects": 2,
+  "EO_mean_rel_alpha": 0.17306788159055553,
+  "EO_sd_rel_alpha": 0.04764131194700447,
+  "EC_mean_rel_alpha": 0.7393970038766848,
+  "EC_sd_rel_alpha": 0.030428607199226375,
+  "mean_diff_EC_minus_EO": 0.5663291222861293,
+  "ci95_low": 0.41167910590416523,
+  "ci95_high": 0.7209791386680934,
+  "t_stat": 46.530184374845554,
+  "p_value": 0.013679760650006438,
+  "cohen_dz": 32.90180890131363,
+  "wilcoxon_stat": 0.0,
+  "wilcoxon_p": 0.5,
+  "median_ratio_EC_over_EO": 4.415386707078667,
+  "n_EC_gt_EO": 2
+}

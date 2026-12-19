@@ -1,0 +1,13 @@
+# Local environment
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.mne/
+
+# Raw data (downloaded on demand, never committed)
+data/
+
+# Generated per-subject caches (CSV / stats / figures are committed)
+results/per_subject/
