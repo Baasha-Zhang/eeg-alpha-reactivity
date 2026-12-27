@@ -135,7 +135,7 @@ eeg-alpha-reactivity/
 - [ ] 学习 ①：不看代码，能讲清「滤波 → 平均参考 → Welch PSD → 相对 alpha → 配对检验」每一步为什么这么做
 - [ ] 学习 ②：把 `src/config.py` 的 `ALPHA_BAND` 从 8–13 改成 7–14 重跑，观察统计量怎么变，并能解释
 - [ ] 学习 ③（可选，加分）：D11 用 alpha 特征训练逻辑回归区分睁/闭眼，留一被试交叉验证
-- [ ] 待办：D13 3 分钟口述稿 + 录音；D14 公开 GitHub、替换 `LICENSE` 姓名与提交身份
+- [ ] 待办：D13 3 分钟口述稿 + 录音
 
 ## 面试 3 句话模板
 
@@ -151,4 +151,9 @@ eeg-alpha-reactivity/
 
 - 2026-12-19（D1，环境搭建）：创建仓库、`.venv` 与依赖（MNE 1.13.2 等）；冒烟测试通过；完整 pipeline 写好并跑通 N=30（subject 1–30，60 个 EDF 已缓存）；产出 `results/` 下 CSV、统计结果与三张图，README 已填入正式数字；首个 commit 完成。
 - 2026-12-19（当日补齐）：`run_all.bat` 去掉 `--skip-existing`（改 `config.py` 参数后直接重跑即生效），新增 `run_sensitivity.bat`；README 状态与「选择/局限」与代码对齐。
-- 下一棒：按「当前状态与学习清单」自己跑通、改一版、写口述稿，然后公开到 GitHub（记得把 `LICENSE` 里的 `Your Name` 和 `git config user.name/user.email` 换成自己）。
+- 2026-12-27：作者身份统一为 ZhangCY（`LICENSE` 与 Git 提交身份），准备公开到 GitHub。
+- 下一棒：按「当前状态与学习清单」自己跑通、改一版、写口述稿。
+
+## 作者与许可
+
+ZhangCY（451924495@qq.com）· MIT License · 数据来自 PhysioNet EEGBCI（公开数据集，CC BY 4.0），本仓库不含原始数据。
