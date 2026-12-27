@@ -156,4 +156,4 @@ eeg-alpha-reactivity/
 
 ## 作者与许可
 
-ZhangCY（451924495@qq.com）· MIT License · 数据来自 PhysioNet EEGBCI（公开数据集，CC BY 4.0），本仓库不含原始数据。
+ZhangCY（GitHub: [@Baasha-Zhang](https://github.com/Baasha-Zhang)，451924495@qq.com）· MIT License · 数据来自 PhysioNet EEGBCI（公开数据集，CC BY 4.0），本仓库不含原始数据。
