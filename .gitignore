@@ -15,3 +15,6 @@ results/per_subject_alt/
 
 # Local push log
 push_log.txt
+
+# Local-only helpers (contain this machine paths)
+push_to_github.bat
